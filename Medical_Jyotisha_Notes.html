@@ -2227,7 +2227,8 @@ mark.hl-y{background:var(--hl-y)} mark.hl-g{background:var(--hl-g)} mark.hl-p{ba
   }
 
   /* ---------- Claude availability (for Explain) ---------- */
-  var sample=null, sampleOff=false;
+  // Outside claude.ai (e.g. the public GitHub Pages copy) there is no Claude: hide every AI control.
+  var sample=null, sampleOff=!(window.claude && window.claude.use);
   var sampleReady=(window.claude && window.claude.use) ? window.claude.use("sample").then(function(s){ sample=s; return s; }).catch(function(){ return null; }) : Promise.resolve(null);
   function canExplain(){ return !!sample && !sampleOff; }
 
@@ -2476,7 +2477,7 @@ mark.hl-y{background:var(--hl-y)} mark.hl-g{background:var(--hl-g)} mark.hl-p{ba
   });
 
   /* ---------- Summarise / explain a whole section ---------- */
-  document.querySelectorAll("main section.topic").forEach(function(sec){
+  if(!sampleOff) document.querySelectorAll("main section.topic").forEach(function(sec){
     var bar=document.createElement("div"); bar.className="sectools";
     [["summary","Summarise this section"],["section","Explain this section in depth"]].forEach(function(b){
       var x=document.createElement("button"); x.type="button"; x.className="btn-s"+(b[0]==="summary"?" pri":""); x.textContent=b[1];
@@ -2598,6 +2599,7 @@ mark.hl-y{background:var(--hl-y)} mark.hl-g{background:var(--hl-g)} mark.hl-p{ba
   sampleReady.then(function(s){
     var how=document.getElementById("howto-explain");
     var touch=!matchMedia("(hover: hover)").matches;
+    if(how && sampleOff){ how.textContent="Tap or hover a dotted word for its meaning. Select text to highlight it. Notes and highlights are saved in this browser."; return; }
     if(how) how.textContent = "Tap or hover a dotted word for its meaning. Select text to highlight it. Each section has “Summarise this section” and “Explain this section in depth” buttons; "
       + (touch? "tap any paragraph for its own “Explain ›” button." : "hover any paragraph for its own “Explain ›” button.")
       + (s? "" : " (Summaries and explanations need the page open at claude.ai in a web browser.)");
