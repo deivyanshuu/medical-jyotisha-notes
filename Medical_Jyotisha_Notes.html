@@ -1,6 +1,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medical Jyotiṣa Notes</title>
+<!-- Passcode screen: the page stays hidden until the code is entered (once per browser tab session). -->
+<style>
+html.mjn-locked body>*:not(#mjn-gate){display:none!important}
+#mjn-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:var(--bg,#f7f8f4);color:var(--fg,#1d2420);font-family:var(--f-body,system-ui,sans-serif);padding:24px}
+#mjn-gate form{width:100%;max-width:320px;text-align:center}
+#mjn-gate h1{font-family:var(--f-display,Georgia,serif);font-size:1.5rem;margin:0 0 6px}
+#mjn-gate p{margin:0 0 18px;color:var(--muted,#5b665f);font-size:.95rem}
+#mjn-gate input{width:100%;box-sizing:border-box;font-size:1.4rem;letter-spacing:.3em;text-align:center;padding:12px;border:1px solid var(--line,#d9ddd3);border-radius:10px;background:var(--surface,#fff);color:inherit}
+#mjn-gate button{margin-top:12px;width:100%;font-size:1rem;padding:12px;border:0;border-radius:10px;background:var(--accent,#1f5e55);color:#fff;cursor:pointer}
+#mjn-gate .err{color:var(--pitta,#b2432b);min-height:1.3em;margin:10px 0 0}
+</style>
+<script>
+(function(){
+  var KEY="mjn-unlocked", HASH="e0bc60c82713f64ef8a57c0c40d02ce24fd0141d5cc3086259c19b1e62a62bea";
+  try{ if(sessionStorage.getItem(KEY)===HASH) return; }catch(e){}
+  document.documentElement.classList.add("mjn-locked");
+  function sha(t){
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(b){
+        return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2);}).join("");
+      });
+    }
+    return Promise.resolve("");
+  }
+  function show(){
+    var g=document.createElement("div"); g.id="mjn-gate";
+    g.innerHTML='<form autocomplete="off"><h1>Medical Jyotiṣa Notes</h1><p>Enter the passcode to open the notes.</p>'
+      +'<input type="password" inputmode="numeric" aria-label="Passcode" autofocus><button type="submit">Open</button><p class="err" role="alert"></p></form>';
+    document.body.appendChild(g);
+    var f=g.querySelector("form"), i=g.querySelector("input"), e=g.querySelector(".err");
+    i.focus();
+    f.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      sha(i.value.replace(/\D/g,"")).then(function(h){
+        if(h===HASH){ try{ sessionStorage.setItem(KEY,HASH); }catch(x){} document.documentElement.classList.remove("mjn-locked"); g.remove(); }
+        else { e.textContent="Wrong passcode. Try again."; i.value=""; i.focus(); }
+      });
+    });
+  }
+  if(document.body) show(); else document.addEventListener("DOMContentLoaded",show);
+})();
+</script>
 <link rel="artifact-thumbnail" href="img/cover.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -616,7 +658,7 @@ mark.hl-y{background:var(--hl-y)} mark.hl-g{background:var(--hl-g)} mark.hl-p{ba
   <h3>Triguṇa and the mind</h3>
   <p>Each doṣa shows a different mental picture depending on which guṇa is dominant.</p>
   <div class="tbl"><table>
-    <thead><tr><th>Guṇa</th><th>Vāta</th><th>Pitta</th><th>Kapha</th></tr></thead>
+    <thead><tr><th>Guṇa</th><th>Vāta <small>(Śani, Candra, Bṛhaspati, Śukra, Rāhu, Budha)</small></th><th>Pitta <small>(Sūrya, Maṅgala, Ketu, Budha)</small></th><th>Kapha <small>(Candra, Bṛhaspati, Śukra, Budha)</small></th></tr></thead>
     <tbody>
       <tr><td><span class="c sa">Sāttvika</span></td><td class="plain">Inspired, enthusiastic, natural and unaffected, full of pure love, skilled in the fine arts</td><td class="plain">Alert, clear-sighted, a leader and guide, a teacher (ācārya)</td><td class="plain">Nurturing, caring and affectionate</td></tr>
       <tr><td><span class="c ra">Rājasika</span></td><td class="plain">Agitated, fearful, anxious, distressed</td><td class="plain">Angry, hateful, jealous, domineering, critical</td><td class="plain">Attached to sense pleasures, stubborn, possessive</td></tr>
@@ -820,35 +862,35 @@ mark.hl-y{background:var(--hl-y)} mark.hl-g{background:var(--hl-g)} mark.hl-p{ba
 <section class="topic" id="corr-nakshatras">
   <h3>Nakṣatras: tattva and doṣa</h3>
   <div class="tbl"><table>
-    <thead><tr><th>#</th><th>Nakṣatra</th><th>Tattva</th><th>Doṣa (nāḍī)</th></tr></thead>
+    <thead><tr><th>#</th><th>Nakṣatra</th><th>Tattva</th><th>Doṣa</th><th>Nāḍī</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td class="plain">Aśvinī</td><td><span class="c va">Vāyu</span></td><td><span class="c v">Vāta</span></td></tr>
-      <tr><td>2</td><td class="plain">Bharaṇī</td><td><span class="c ag">Agni</span></td><td><span class="c pi">Pitta</span></td></tr>
-      <tr><td>3</td><td class="plain">Kṛttikā</td><td><span class="c ag">Agni</span></td><td><span class="c k">Kapha</span></td></tr>
-      <tr><td>4</td><td class="plain">Rohiṇī</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c k">Kapha</span></td></tr>
-      <tr><td>5</td><td class="plain">Mṛgaśirā</td><td><span class="c va">Vāyu</span></td><td><span class="c pi">Pitta</span></td></tr>
-      <tr><td>6</td><td class="plain">Ārdrā</td><td><span class="c ja">Jala</span></td><td><span class="c v">Vāta</span></td></tr>
-      <tr><td>7</td><td class="plain">Punarvasu</td><td><span class="c va">Vāyu</span></td><td><span class="c v">Vāta</span></td></tr>
-      <tr><td>8</td><td class="plain">Puṣya</td><td><span class="c ag">Agni</span></td><td><span class="c pi">Pitta</span></td></tr>
-      <tr><td>9</td><td class="plain">Āśleṣā</td><td><span class="c ja">Jala</span></td><td><span class="c k">Kapha</span></td></tr>
-      <tr><td>10</td><td class="plain">Maghā</td><td><span class="c ag">Agni</span></td><td><span class="c k">Kapha</span></td></tr>
-      <tr><td>11</td><td class="plain">Pūrva Phalgunī</td><td><span class="c ag">Agni</span></td><td><span class="c pi">Pitta</span></td></tr>
-      <tr><td>12</td><td class="plain">Uttara Phalgunī</td><td><span class="c va">Vāyu</span></td><td><span class="c v">Vāta</span></td></tr>
-      <tr><td>13</td><td class="plain">Hasta</td><td><span class="c va">Vāyu</span></td><td><span class="c v">Vāta</span></td></tr>
-      <tr><td>14</td><td class="plain">Citrā</td><td><span class="c va">Vāyu</span></td><td><span class="c pi">Pitta</span></td></tr>
-      <tr><td>15</td><td class="plain">Svātī</td><td><span class="c va">Vāyu</span></td><td><span class="c k">Kapha</span></td></tr>
-      <tr><td>16</td><td class="plain">Viśākhā</td><td><span class="c ag">Agni</span></td><td><span class="c k">Kapha</span></td></tr>
-      <tr><td>17</td><td class="plain">Anurādhā</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c pi">Pitta</span></td></tr>
-      <tr><td>18</td><td class="plain">Jyeṣṭhā</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c v">Vāta</span></td></tr>
-      <tr><td>19</td><td class="plain">Mūla</td><td><span class="c ja">Jala</span></td><td><span class="c v">Vāta</span></td></tr>
-      <tr><td>20</td><td class="plain">Pūrvāṣāḍhā</td><td><span class="c ja">Jala</span></td><td><span class="c pi">Pitta</span></td></tr>
-      <tr><td>21</td><td class="plain">Uttarāṣāḍhā</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c k">Kapha</span></td></tr>
-      <tr><td>22</td><td class="plain">Śravaṇa</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c k">Kapha</span></td></tr>
-      <tr><td>23</td><td class="plain">Dhaniṣṭhā</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c pi">Pitta</span></td></tr>
-      <tr><td>24</td><td class="plain">Śatabhiṣā</td><td><span class="c ja">Jala</span></td><td><span class="c v">Vāta</span></td></tr>
-      <tr><td>25</td><td class="plain">Pūrva Bhādrapada</td><td><span class="c ag">Agni</span></td><td><span class="c v">Vāta</span></td></tr>
-      <tr><td>26</td><td class="plain">Uttara Bhādrapada</td><td><span class="c ja">Jala</span></td><td><span class="c pi">Pitta</span></td></tr>
-      <tr><td>27</td><td class="plain">Revatī</td><td><span class="c ja">Jala</span></td><td><span class="c k">Kapha</span></td></tr>
+      <tr><td>1</td><td class="plain">Aśvinī</td><td><span class="c va">Vāyu</span></td><td><span class="c v">Vāta</span></td><td><span class="c v">Ādi</span></td></tr>
+      <tr><td>2</td><td class="plain">Bharaṇī</td><td><span class="c ag">Agni</span></td><td><span class="c pi">Pitta</span></td><td><span class="c pi">Madhya</span></td></tr>
+      <tr><td>3</td><td class="plain">Kṛttikā</td><td><span class="c ag">Agni</span></td><td><span class="c k">Kapha</span></td><td><span class="c k">Antya</span></td></tr>
+      <tr><td>4</td><td class="plain">Rohiṇī</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c k">Kapha</span></td><td><span class="c k">Antya</span></td></tr>
+      <tr><td>5</td><td class="plain">Mṛgaśirā</td><td><span class="c va">Vāyu</span></td><td><span class="c pi">Pitta</span></td><td><span class="c pi">Madhya</span></td></tr>
+      <tr><td>6</td><td class="plain">Ārdrā</td><td><span class="c ja">Jala</span></td><td><span class="c v">Vāta</span></td><td><span class="c v">Ādi</span></td></tr>
+      <tr><td>7</td><td class="plain">Punarvasu</td><td><span class="c va">Vāyu</span></td><td><span class="c v">Vāta</span></td><td><span class="c v">Ādi</span></td></tr>
+      <tr><td>8</td><td class="plain">Puṣya</td><td><span class="c ag">Agni</span></td><td><span class="c pi">Pitta</span></td><td><span class="c pi">Madhya</span></td></tr>
+      <tr><td>9</td><td class="plain">Āśleṣā</td><td><span class="c ja">Jala</span></td><td><span class="c k">Kapha</span></td><td><span class="c k">Antya</span></td></tr>
+      <tr><td>10</td><td class="plain">Maghā</td><td><span class="c ag">Agni</span></td><td><span class="c k">Kapha</span></td><td><span class="c k">Antya</span></td></tr>
+      <tr><td>11</td><td class="plain">Pūrva Phalgunī</td><td><span class="c ag">Agni</span></td><td><span class="c pi">Pitta</span></td><td><span class="c pi">Madhya</span></td></tr>
+      <tr><td>12</td><td class="plain">Uttara Phalgunī</td><td><span class="c va">Vāyu</span></td><td><span class="c v">Vāta</span></td><td><span class="c v">Ādi</span></td></tr>
+      <tr><td>13</td><td class="plain">Hasta</td><td><span class="c va">Vāyu</span></td><td><span class="c v">Vāta</span></td><td><span class="c v">Ādi</span></td></tr>
+      <tr><td>14</td><td class="plain">Citrā</td><td><span class="c va">Vāyu</span></td><td><span class="c pi">Pitta</span></td><td><span class="c pi">Madhya</span></td></tr>
+      <tr><td>15</td><td class="plain">Svātī</td><td><span class="c va">Vāyu</span></td><td><span class="c k">Kapha</span></td><td><span class="c k">Antya</span></td></tr>
+      <tr><td>16</td><td class="plain">Viśākhā</td><td><span class="c ag">Agni</span></td><td><span class="c k">Kapha</span></td><td><span class="c k">Antya</span></td></tr>
+      <tr><td>17</td><td class="plain">Anurādhā</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c pi">Pitta</span></td><td><span class="c pi">Madhya</span></td></tr>
+      <tr><td>18</td><td class="plain">Jyeṣṭhā</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c v">Vāta</span></td><td><span class="c v">Ādi</span></td></tr>
+      <tr><td>19</td><td class="plain">Mūla</td><td><span class="c ja">Jala</span></td><td><span class="c v">Vāta</span></td><td><span class="c v">Ādi</span></td></tr>
+      <tr><td>20</td><td class="plain">Pūrvāṣāḍhā</td><td><span class="c ja">Jala</span></td><td><span class="c pi">Pitta</span></td><td><span class="c pi">Madhya</span></td></tr>
+      <tr><td>21</td><td class="plain">Uttarāṣāḍhā</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c k">Kapha</span></td><td><span class="c k">Antya</span></td></tr>
+      <tr><td>22</td><td class="plain">Śravaṇa</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c k">Kapha</span></td><td><span class="c k">Antya</span></td></tr>
+      <tr><td>23</td><td class="plain">Dhaniṣṭhā</td><td><span class="c pr">Pṛthvī</span></td><td><span class="c pi">Pitta</span></td><td><span class="c pi">Madhya</span></td></tr>
+      <tr><td>24</td><td class="plain">Śatabhiṣā</td><td><span class="c ja">Jala</span></td><td><span class="c v">Vāta</span></td><td><span class="c v">Ādi</span></td></tr>
+      <tr><td>25</td><td class="plain">Pūrva Bhādrapada</td><td><span class="c ag">Agni</span></td><td><span class="c v">Vāta</span></td><td><span class="c v">Ādi</span></td></tr>
+      <tr><td>26</td><td class="plain">Uttara Bhādrapada</td><td><span class="c ja">Jala</span></td><td><span class="c pi">Pitta</span></td><td><span class="c pi">Madhya</span></td></tr>
+      <tr><td>27</td><td class="plain">Revatī</td><td><span class="c ja">Jala</span></td><td><span class="c k">Kapha</span></td><td><span class="c k">Antya</span></td></tr>
     </tbody>
   </table></div>
   <figure class="fig"><img src="img/nakshatra-tattva.jpg" alt="Wheel of the 27 nakṣatras, each marked with its element colour" width="1200" height="754" loading="lazy"><figcaption><b>Slide diagram: nakṣatras and tattvas.</b> Aśvinī is at the top and the wheel runs anticlockwise (Bharaṇī, Kṛttikā, Rohiṇī…). Legend as above: red fire, green earth, grey air, blue water. Names on the rim are in Devanāgarī; the table above lists them in order.</figcaption></figure>
